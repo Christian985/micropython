@@ -1,0 +1,21 @@
+import network
+import time
+
+def conectar_wifi(ssid, senha):
+    
+    wlan = network.WLAN(network.STA_IF)
+    wlan.active(True)
+    wlan.connect(ssid, senha)
+   
+    tentativas = 10
+    while not wlan.isconnected() and tentativas > 0:
+        print("Conectando...")
+        time.sleep(1)
+        tentativas -= 1
+    if wlan.isconnected():
+        print("Conectado com IP:", wlan.ifconfig()[0])
+        return True
+    else:
+        print("Falha ao conectar.")
+        return False
+

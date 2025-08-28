@@ -1,0 +1,17 @@
+from umqtt.simple import MQTTClient
+import ujson
+
+cliente = None
+
+def conectar_mqtt(broker, id_cliente, topico):
+        global cliente
+        cliente = MQTTClient(id_cliente, broker)
+        cliente.connect()
+        print("MQTT conectado ao broker")
+        
+def publicar(topico, dados):
+        global cliente
+        if cliente:
+                payload = ujson.dumps(dados)
+                cliente.publish(topico, payload)
+                print("Publicado: ", payload)
